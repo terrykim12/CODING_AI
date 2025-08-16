@@ -1,0 +1,8 @@
+{"id": "add_nonneg", "instruction": "Python add(a,b): a<0 또는 b<0이면 ValueError", "tests": "import pytest; from solution import add\nwith pytest.raises(ValueError): add(-1,2)\nassert add(0,0)==0\nassert add(3,5)==8"}
+{"id": "is_prime", "instruction": "소수판정 is_prime(n)", "tests": "from solution import is_prime\nassert is_prime(2)\nassert is_prime(97)\nassert not is_prime(1)\nassert not is_prime(9)"}
+{"id": "reverse_str", "instruction": "reverse_str(s) 구현", "tests": "from solution import reverse_str\nassert reverse_str('abc')=='cba'\nassert reverse_str('')==''"}
+{"id": "fibonacci_list", "instruction": "fibonacci(n): n==0→[], n==1→[0]", "tests": "from solution import fibonacci\nassert fibonacci(0)==[]\nassert fibonacci(1)==[0]\nassert fibonacci(5)==[0,1,1,2,3]"}
+{"id": "safe_parse_int", "instruction": "safe_parse_int(s, default=None)", "tests": "from solution import safe_parse_int\nassert safe_parse_int(' 42 ')==42\nassert safe_parse_int('x',-1)==-1\nassert safe_parse_int('',0)==0"}
+{"id": "regex_date_basic", "instruction": "YYYY-MM-DD 정규표현식(월 01-12, 일 01-31) 작성, test_date(s) 함수 포함", "tests": "from solution import test_date\nassert test_date('2020-10-10')\nassert not test_date('2020-02-31')\nassert not test_date('20a0-05-06')"}
+{"id": "unique_keep_order", "instruction": "중복 제거하되 최초 등장 순서 유지 unique_keep_order(seq)", "tests": "from solution import unique_keep_order\nassert unique_keep_order([1,1,2,3,2])==[1,2,3]\nassert unique_keep_order([])==[]"}
+{"id": "gcd_basic", "instruction": "두 수의 최대공약수 gcd(a,b) (유클리드)", "tests": "from solution import gcd\nassert gcd(12,18)==6\nassert gcd(7,13)==1"}

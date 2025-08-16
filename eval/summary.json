@@ -1,0 +1,33 @@
+{
+  "total": 1,
+  "pass_at_1": 1.0,
+  "error_rate": 0.0,
+  "duration_sec": 0.51,
+  "by_source": {
+    "counts": {
+      "generated": 0,
+      "locked": 1,
+      "manual": 0
+    },
+    "generated": {
+      "pass_at_1": 0.0,
+      "error_rate": 0.0
+    },
+    "locked": {
+      "pass_at_1": 1.0,
+      "error_rate": 0.0
+    },
+    "manual": {
+      "pass_at_1": 0.0,
+      "error_rate": 0.0
+    }
+  },
+  "rows": [
+    {
+      "id": "regex_date_basic",
+      "status": "pass",
+      "is_error": false,
+      "source": "locked"
+    }
+  ]
+}

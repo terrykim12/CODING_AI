@@ -1,0 +1,33 @@
+[info] dtype=torch.bfloat16 bf16_supported=True
+[info] loading tokenizer: Qwen/Qwen3-8B
+[info] loading 4bit base model: Qwen/Qwen3-8B
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|##        | 1/5 [00:03<00:12,  3.20s/it]Loading checkpoint shards:  40%|####      | 2/5 [00:06<00:09,  3.07s/it]Loading checkpoint shards:  60%|######    | 3/5 [00:09<00:06,  3.01s/it]Loading checkpoint shards:  80%|########  | 4/5 [00:11<00:02,  2.78s/it]Loading checkpoint shards: 100%|##########| 5/5 [00:12<00:00,  1.97s/it]Loading checkpoint shards: 100%|##########| 5/5 [00:12<00:00,  2.42s/it]
+[info] loading dataset: C:\Ai\coding_Ai\data\train_shard_*.jsonl
+[info] tokenizing...
+Map:   0%|          | 0/3136 [00:00<?, ? examples/s]Map:   9%|9         | 292/3136 [00:00<00:00, 2848.48 examples/s]Map:  19%|#8        | 592/3136 [00:00<00:00, 2934.65 examples/s]Map:  28%|##8       | 888/3136 [00:00<00:00, 2939.31 examples/s]Map:  41%|####1     | 1297/3136 [00:00<00:01, 1633.24 examples/s]Map:  51%|#####1    | 1600/3136 [00:00<00:00, 1928.29 examples/s]Map:  60%|######    | 1888/3136 [00:00<00:00, 2144.07 examples/s]Map:  69%|######8   | 2151/3136 [00:01<00:00, 1494.27 examples/s]Map:  78%|#######7  | 2431/3136 [00:01<00:00, 1738.57 examples/s]Map:  86%|########6 | 2709/3136 [00:01<00:00, 1960.20 examples/s]Map:  96%|#########5| 2998/3136 [00:01<00:00, 2171.87 examples/s]Map: 100%|##########| 3136/3136 [00:01<00:00, 1745.00 examples/s]
+Map:   0%|          | 0/64 [00:00<?, ? examples/s]Map: 100%|##########| 64/64 [00:00<00:00, 1369.65 examples/s]
+[info] steps_per_epoch=131, total_steps=393
+[info] TrainingArguments kwargs: ['bf16', 'dataloader_num_workers', 'disable_tqdm', 'do_eval', 'eval_steps', 'eval_strategy', 'gradient_accumulation_steps', 'gradient_checkpointing', 'learning_rate', 'load_best_model_at_end', 'logging_steps', 'lr_scheduler_type', 'max_grad_norm', 'num_train_epochs', 'optim', 'output_dir', 'overwrite_output_dir', 'per_device_train_batch_size', 'report_to', 'save_steps', 'save_total_limit', 'warmup_ratio', 'weight_decay']
+[info] start training
+[eta] total_steps=393
+Traceback (most recent call last):
+  File "C:\Ai\coding_Ai\train_qwen3_8b_qlora_perf.py", line 264, in <module>
+    main()
+  File "C:\Ai\coding_Ai\train_qwen3_8b_qlora_perf.py", line 257, in main
+    trainer.train(resume_from_checkpoint=False)
+  File "C:\Users\User\anaconda3\envs\qwen8b\lib\site-packages\transformers\trainer.py", line 2238, in train
+    return inner_training_loop(
+  File "C:\Users\User\anaconda3\envs\qwen8b\lib\site-packages\transformers\trainer.py", line 2582, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "C:\Users\User\anaconda3\envs\qwen8b\lib\site-packages\transformers\trainer.py", line 3845, in training_step
+    self.accelerator.backward(loss, **kwargs)
+  File "C:\Users\User\anaconda3\envs\qwen8b\lib\site-packages\accelerate\accelerator.py", line 2734, in backward
+    loss.backward(**kwargs)
+  File "C:\Users\User\anaconda3\envs\qwen8b\lib\site-packages\torch\_tensor.py", line 525, in backward
+    torch.autograd.backward(
+  File "C:\Users\User\anaconda3\envs\qwen8b\lib\site-packages\torch\autograd\__init__.py", line 267, in backward
+    _engine_run_backward(
+  File "C:\Users\User\anaconda3\envs\qwen8b\lib\site-packages\torch\autograd\graph.py", line 744, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+KeyboardInterrupt
+^C

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+.env
+.ipynb_checkpoints/
+
+# VSCode / Cursor
+.vscode/
+.history/
+
+# Data & model (대용량/민감)
+data/
+out/
+eval/artifacts/
+
+# Checkpoints / weights / adapters
+*.safetensors
+*.bin
+*.pt
+
+# Logs
+logs/
+wandb/

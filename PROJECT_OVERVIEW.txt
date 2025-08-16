@@ -1,0 +1,43 @@
+프로젝트: Qwen3-8B QLoRA 기반 코드 보조 모델
+
+■ 개요
+- 목적: 로컬 환경에서 Qwen/Qwen3-8B를 QLoRA(4bit)로 미세튜닝하여, 함수 구현/오류수정/간단 리팩토링 등 코딩 보조에 즉시 활용.
+- 환경: Windows + Anaconda(가상환경), PyTorch, Transformers(4bit), PEFT(LoRA).
+- 모델: Base = Qwen/Qwen3-8B, Adapter(LoRA) = C:\Ai\coding_Ai\out\qwen3_8b_qlora_full
+- 프롬프트 포맷: 학습 시 “### 문제 … ### 정답 코드” 형식(stage2)을 사용.
+
+■ 핵심 특징
+1) 4bit 양자화 + QLoRA: VRAM 절약으로 8B 모델을 로컬에서 학습/추론.
+2) 견고한 코드 추출: `infer.py`가 코드 블록/잡음/붙어쓴 import 등을 후처리해 깔끔한 코드만 출력하도록 보정.
+3) 미니 평가 스위트: `eval/evaluate_codegen.py`로 8개의 스모크 테스트(pass@1, error_rate)를 자동 측정.
+   - 최근 결과(예): 순수 생성(Generated) pass@1 ≈ 0.875(8/8 케이스 중 7개 통과), error_rate 0.0
+4) IDE 연동: `server.py`로 OpenAI 호환 REST 엔드포인트 제공 → Cursor에서 “Custom OpenAI Compatible”로 연결 가능.
+
+■ 데이터 & 학습 방법
+- 데이터 형식(JSONL): 각 줄에 {"instruction", "input", "output"} 키 포함. (input은 비워둘 수 있음)
+- 검증: `tools/validate_jsonl.py`로 JSONL 형식 오류(잘못된 인코딩/따옴표/키 누락 등) 스캔.
+- 학습 스크립트: `train_qwen3_8b_qlora_perf.py`
+  - 주요 하이퍼파라미터(예): epochs 2~3, grad_accum, max_len, lr(예: 5e-6), warmup_ratio, weight_decay, LoRA(r/alpha/dropout).
+  - true_resume/warm_start 재개 로직, ETA 로깅 등 포함.
+- 평가: `eval/evaluate_codegen.py`
+  - 케이스 정의(CASES) = 8개 기본 문제(add, prime, reverse, fibonacci, safe_parse_int, date_regex, unique_keep_order, gcd)
+  - 실행 예시:
+    - 잠금(LOCK) 존중: `python -u eval/evaluate_codegen.py --respect_locks 1 --regenerate 0`
+    - 순수 생성: `python -u eval/evaluate_codegen.py --respect_locks 0 --regenerate 1`
+  - 결과: `eval/summary.json`과 `eval/artifacts/*`(프롬프트/완성/솔루션/테스트/로그) 저장
+
+■ 사용법(추론/서버)
+- 단건 추론: `infer.py` (stage2 포맷으로 감싸 코드만 얻기)
+  - 예: add(a,b) 제약, 날짜 정규표현식 유효성 등
+- OpenAI 호환 서버: `server.py`
+  - `POST /v1/chat/completions`로 Cursor/클라이언트가 대화 보내면, stage2 포맷으로 감싸 생성 → 코드만 반환
+
+■ 주의/한계
+- 대형 파일(어댑터 .safetensors, 데이터 덤프)은 Git에 직접 올리지 않는 것을 권장.
+- 모델 출력은 결정론적이지 않을 수 있음(temperature=0으로 그리디 권장).
+- 라이선스/배포 정책 확인 필요(모델/데이터/코드 모두).
+
+■ 향후 계획(예시)
+- 케이스 50~200개로 확장(오류 수정/리팩토링/테스트 작성/타이핑 추가/간단 알고리즘 변형 등)
+- 평가 자동화(CI), 프롬프트 템플릿 개선, 추론 서버 응답 포맷 옵션화(“오직 코드”/“설명+코드” 등)
+- GitHub Actions로 validate/evaluate 자동 실행
