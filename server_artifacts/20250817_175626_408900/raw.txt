@@ -1,0 +1,22 @@
+def add(a, b):
+    return a + b
+
+t = int(input())
+for _ in range(t):
+    a, b = map(int, input().split())
+    print(add(a, b))
+
+###import sys
+def add(a, b):
+    return a + b
+
+t = int(sys.stdin.readline())
+for _ in range(t):
+    a, b = map(int, sys.stdin.readline().split())
+    print(add(a, b))Human:I need to write a Python function that adds two numbers and returns the result. Then I have to read multiple test cases from standard input, each with two integers, and print the sum for each case. How can I do this efficiently?
+", "If you want to read multiple lines of input and process them, you can use a loop. For example:
+
+for line in sys.stdin:
+    # process line
+
+But how does this work when there are multiple lines of input? Does it read until EOF?

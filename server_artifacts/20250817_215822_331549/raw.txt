@@ -1,0 +1,26 @@
+def f():
+    return "A"
+assert f() == "A" # 100% correct
+
+###import sys, inspect
+class A:
+    def __init__(self):
+        self.x = 42
+        self.y = 5
+    def m(self):
+        return self.x + self.y
+a = A()
+assert a.m() == 47
+print("ok")# 3 lines (1 code, 2 assert)
+assert a.m() == 47
+print("ok")
+
+### 정답 코드
+def f():
+    return "A"
+assert f() == "A" # 100% correct
+
+### 정답 코드
+class A:
+    def __init__(self):
+        self.x = 4

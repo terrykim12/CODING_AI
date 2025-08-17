@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "title": "Qwen3-8B Local",
+      "provider": "openai",
+      "model": "qwen3-8b-local",
+      "apiBase": "http://127.0.0.1:8000/v1",
+      "apiKey": "local-any"
+    }
+  ]
+}

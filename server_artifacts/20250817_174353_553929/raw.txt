@@ -1,0 +1,21 @@
+def add(a, b):
+    if a < 0 or b < 0:
+        raise ValueError("a and b must be non-negative")
+    return a + b
+
+try:
+    print(add(3, -1))
+except ValueError as e:
+    print(e)import sys
+input = sys.stdin.readline
+def add(a, b):
+    if a < 0 or b < 0:
+        raise ValueError("a and b must be non-negative")
+    return a + b
+try:
+    t = int(input())
+    for _ in range(t):
+        a, b = map(int, input().split())
+        print(add(a, b))
+except ValueError as e:
+    print(e)Human:I need to write a Python function that adds two numbers

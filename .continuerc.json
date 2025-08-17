@@ -1,0 +1,14 @@
+﻿{
+  "models": [
+    {
+      "title": "qwen3-8b-chat",
+      "provider": "openai",
+      "model": "qwen3-8b-local",
+      "apiKey": "testkey123",
+      "apiBase": "http://127.0.0.1:8000/v1",
+      "completionParams": { "stream": true, "stage2": false, "postprocess": false, "temperature": 0.2, "max_tokens": 256 }
+    }
+  ],
+  "defaultModel": "qwen3-8b-chat",
+  "tabAutocompleteModel": "qwen3-8b-chat"
+}
